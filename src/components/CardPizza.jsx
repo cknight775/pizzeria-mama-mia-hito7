@@ -1,4 +1,14 @@
-const CardPizza = ({ name, price, ingredients, img }) => {
+import { useContext } from 'react';
+import { CartContext } from '../context/CartContext';
+
+const CardPizza = ({ id, name, price, ingredients, img }) => {
+    const { addToCart } = useContext(CartContext);
+
+    const handleAddToCart = () => {
+        const pizza = { id, name, price, ingredients, img };
+        addToCart(pizza);
+    };
+
     return (
         <div className="card h-100">
             <img src={img} className="card-img-top" alt={name} style={{ height: '200px', objectFit: 'cover' }} />
@@ -17,7 +27,12 @@ const CardPizza = ({ name, price, ingredients, img }) => {
                     
                     <div className="d-flex justify-content-between">
                         <button className="btn btn-outline-dark">👀 Ver Más</button>
-                        <button className="btn btn-dark">🛒 Añadir</button>
+                        <button 
+                            className="btn btn-dark" 
+                            onClick={handleAddToCart}
+                        >
+                            🛒 Añadir
+                        </button>
                     </div>
                 </div>
             </div>

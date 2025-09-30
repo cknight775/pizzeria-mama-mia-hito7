@@ -1,30 +1,8 @@
-import { useState } from 'react';
-import { pizzaCart } from '../pizzas';
+import { useContext } from 'react';
+import { CartContext } from '../context/CartContext';
 
 const Cart = () => {
-    const [cart, setCart] = useState(pizzaCart);
-
-    const increaseQuantity = (id) => {
-        setCart(cart.map(pizza => 
-            pizza.id === id 
-                ? { ...pizza, count: pizza.count + 1 }
-                : pizza
-        ));
-    };
-
-    const decreaseQuantity = (id) => {
-        const updatedCart = cart.map(pizza => 
-            pizza.id === id 
-                ? { ...pizza, count: pizza.count - 1 }
-                : pizza
-        );
-        
-        setCart(updatedCart.filter(pizza => pizza.count > 0));
-    };
-
-    const calculateTotal = () => {
-        return cart.reduce((total, pizza) => total + (pizza.price * pizza.count), 0);
-    };
+    const { cart, total, addToCart, removeFromCart } = useContext(CartContext);
 
     return (
         <div className="container my-5">
@@ -68,13 +46,13 @@ const Cart = () => {
                                         <div className="btn-group" role="group">
                                             <button 
                                                 className="btn btn-outline-danger"
-                                                onClick={() => decreaseQuantity(pizza.id)}
+                                                onClick={() => removeFromCart(pizza.id)}
                                             >
                                                 -
                                             </button>
                                             <button 
                                                 className="btn btn-outline-success"
-                                                onClick={() => increaseQuantity(pizza.id)}
+                                                onClick={() => addToCart(pizza)}
                                             >
                                                 +
                                             </button>
@@ -93,7 +71,7 @@ const Cart = () => {
                     
                     <div className="card bg-dark text-white">
                         <div className="card-body text-center">
-                            <h4>Total: ${calculateTotal().toLocaleString()}</h4>
+                            <h4>Total: ${total.toLocaleString()}</h4>
                             
                             <button className="btn btn-success mt-3">
                                 💳 Pagar
