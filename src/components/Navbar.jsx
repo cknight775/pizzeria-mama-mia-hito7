@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const Navbar = () => {
     const total = 25000;
     const token = false;
@@ -7,32 +9,35 @@ const Navbar = () => {
             <div className="container-fluid">
                 <span className="navbar-brand mb-0 h1">Pizzería Mamma Mía</span>
                 <div className="d-flex">
-                    <button className="btn btn-outline-success me-2">
+                    <Link to="/" className="btn btn-outline-success me-2">
                       🍕  Home
-                    </button>
+                    </Link>
 
                     {token ? (
                         <>
-                            <button className="btn btn-outline-light me-2">
+                            <Link to="/profile" className="btn btn-outline-light me-2">
                                 🔓 Perfil
-                            </button>
+                            </Link>
                             <button className="btn btn-outline-light me-2">
                                 🔒 Cerrar sesión
                             </button>
                         </>
                     ) : (
                         <>
-                            <button className="btn btn-outline-light me-2">
+                            <Link to="/login" className="btn btn-outline-light me-2">
                                 🔐 Iniciar sesión
-                            </button>
-                            <button className="btn btn-outline-light me-2">
+                            </Link>
+                            <Link to="/register" className="btn btn-outline-light me-2">
                                 🔐 Registrarse
-                            </button>
+                            </Link>
+                            <Link to="/profile" className="btn btn-outline-light me-2">
+                                👤 Profile
+                            </Link>
                         </>
                     )}
-                    <button className="btn btn-outline-danger">
+                    <Link to="/cart" className="btn btn-outline-danger">
                         🛒 Total: ${total.toLocaleString()}
-                    </button>
+                    </Link>
                 </div>
             </div>
         </nav>
