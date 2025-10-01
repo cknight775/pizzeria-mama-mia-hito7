@@ -1,4 +1,5 @@
 import { useContext } from 'react';
+import { Link } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
 
 const CardPizza = ({ id, name, price, ingredients, img }) => {
@@ -26,7 +27,12 @@ const CardPizza = ({ id, name, price, ingredients, img }) => {
                     <h4 className="text-success mb-3">Precio: ${price}</h4>
                     
                     <div className="d-flex justify-content-between">
-                        <button className="btn btn-outline-dark">👀 Ver Más</button>
+                        <Link 
+                            to={`/pizza/${id}`} 
+                            className="btn btn-outline-dark"
+                        >
+                            👀 Ver Más
+                        </Link>
                         <button 
                             className="btn btn-dark" 
                             onClick={handleAddToCart}

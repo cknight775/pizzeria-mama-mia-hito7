@@ -1,6 +1,7 @@
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { Routes, Route } from 'react-router-dom';
+import { useContext } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -11,18 +12,21 @@ import Pizza from './pages/Pizza';
 import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
 import { CartProvider } from './context/CartContext';
+import { UserContext } from './context/UserContext';
 
 function App() {
+  const { token } = useContext(UserContext);
+  
   return (
     <CartProvider>
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={!token ? <RegisterPage /> : <Navigate to="/" />} />
+        <Route path="/login" element={!token ? <LoginPage /> : <Navigate to="/" />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/pizza/p001" element={<Pizza />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/pizza/:id" element={<Pizza />} />
+        <Route path="/profile" element={token ? <Profile /> : <Navigate to="/login" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
